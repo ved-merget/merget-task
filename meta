@@ -1,0 +1,14 @@
+{
+  "name": "docs-add-dummy-file-via-plain-git-c93742d0",
+  "title": "Create dummy git test file",
+  "owners": [
+    {
+      "name": "Ved",
+      "email": "ved@merget.ai"
+    }
+  ],
+  "description": "Creates the file DUMMY_GIT_TEST.md with specific content to test merget's import and enrichment capabilities for foreign commits.",
+  "bases": [
+    "f799d0ed76a9477e55a34105ebdc2eb7687d101a"
+  ]
+}

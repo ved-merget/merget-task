@@ -1,0 +1,14 @@
+{
+  "name": "update-goalinferencetests-and-snapshotandrenderingtests-ff891241",
+  "title": "Add tests for goal gap and late cycle",
+  "owners": [
+    {
+      "name": "Codex",
+      "email": "noreply+codex@merget.ai"
+    }
+  ],
+  "description": "Two new tests are added to verify prompt grouping at goal gaps and correct rendering of late cycles with stable child order.",
+  "bases": [
+    "26c53fefbf00465fcd42be470505ce15d5de0edf"
+  ]
+}

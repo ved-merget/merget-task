@@ -1,0 +1,9 @@
+{
+  "name": "increase-assessment-complexity-while-maintaining-rapid-e15d3484",
+  "title": "Increase assessment complexity while maintaining rapid response",
+  "description": "make the test slightly more difficult and be quick",
+  "goal": "test-complex-cycle-and-invalid-event-handling-6db4dc16",
+  "bases": [
+    "b54e4215b20329df33178a215383ef713f8e6d74"
+  ]
+}

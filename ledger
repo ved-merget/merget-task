@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "pre_init": {
+    "opened_at": "2026-08-07T08:04:48+00:00",
+    "boundary": [
+      "ec5ee541706b70cdc41ab5041216498757662d16"
+    ],
+    "considered": 7,
+    "enrich_limit": 10,
+    "enrich_set": [
+      "ec5ee541706b70cdc41ab5041216498757662d16",
+      "c93742d06916368341a91c0464536a56ae7e72eb",
+      "f799d0ed76a9477e55a34105ebdc2eb7687d101a",
+      "ff8912411c941f7112a48fd48a7f4a51868f591f",
+      "26c53fefbf00465fcd42be470505ce15d5de0edf",
+      "afd423f23a54f650c985c9a75afdb5f4f2d4bf8e",
+      "4455b6c4db765e1dbf81bd8ff9d3775acca52b08"
+    ],
+    "enriched": 0,
+    "complete": false,
+    "truncated": false
+  },
+  "pending": {
+    "enrich": [
+      "ec5ee541706b70cdc41ab5041216498757662d16",
+      "c93742d06916368341a91c0464536a56ae7e72eb",
+      "f799d0ed76a9477e55a34105ebdc2eb7687d101a",
+      "ff8912411c941f7112a48fd48a7f4a51868f591f",
+      "26c53fefbf00465fcd42be470505ce15d5de0edf",
+      "afd423f23a54f650c985c9a75afdb5f4f2d4bf8e",
+      "4455b6c4db765e1dbf81bd8ff9d3775acca52b08"
+    ]
+  }
+}

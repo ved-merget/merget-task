@@ -1,0 +1,14 @@
+{
+  "name": "import-goal-gap-from-organizer-in-test-organizer-py-f799d0ed",
+  "title": "Add GOAL_GAP import to test file",
+  "owners": [
+    {
+      "name": "Codex",
+      "email": "noreply+codex@merget.ai"
+    }
+  ],
+  "description": "GOAL_GAP is imported into the tests/test_organizer.py file alongside the Organizer class.",
+  "bases": [
+    "ff8912411c941f7112a48fd48a7f4a51868f591f"
+  ]
+}

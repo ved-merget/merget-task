@@ -1,0 +1,14 @@
+{
+  "name": "docs-second-dummy-file-via-plain-git-ec5ee541",
+  "title": "Create file, add text, test git pull",
+  "owners": [
+    {
+      "name": "Ved",
+      "email": "ved@merget.ai"
+    }
+  ],
+  "description": "Creates a new file named DUMMY_PULL_TEST.md and adds three lines of text to it.",
+  "bases": [
+    "c93742d06916368341a91c0464536a56ae7e72eb"
+  ]
+}

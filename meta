@@ -1,0 +1,9 @@
+{
+  "name": "synchronize-modified-files-with-remote-repository-105ec492",
+  "title": "Synchronize modified files with remote repository",
+  "description": "Synchronize modified files with the remote repository.",
+  "goal": "syncing-dirty-changes-70f6f08b",
+  "bases": [
+    "04636e29b3ef6878a58774d731c519ff9866be89"
+  ]
+}

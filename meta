@@ -1,0 +1,14 @@
+{
+  "name": "feat-build-incremental-event-organizer-afd423f2",
+  "title": "Update organizer.py with new dataclasses and validation",
+  "owners": [
+    {
+      "name": "emreerhan",
+      "email": "halidemreerhan@gmail.com"
+    }
+  ],
+  "description": "The organizer.py script was updated with new dataclasses for Prompt, Subprompt, and Goal, along with validation helpers and modifications to the Organizer class to manage event data and its development graph.",
+  "bases": [
+    "4455b6c4db765e1dbf81bd8ff9d3775acca52b08"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "test-document-and-verify-organizer-behavior-26c53fef",
+  "title": "Add organizer usage to README",
+  "owners": [
+    {
+      "name": "emreerhan",
+      "email": "halidemreerhan@gmail.com"
+    }
+  ],
+  "description": "Documentation for the organizer script and class usage, implementation details, and unit tests has been added.",
+  "bases": [
+    "afd423f23a54f650c985c9a75afdb5f4f2d4bf8e"
+  ]
+}

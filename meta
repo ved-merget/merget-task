@@ -1,0 +1,9 @@
+{
+  "name": "syncing-dirty-changes-c360fa30",
+  "title": "Syncing dirty changes",
+  "description": null,
+  "goal": "syncing-dirty-changes-70f6f08b",
+  "bases": [
+    "499885b34db1b543158a0c7b88897f026d47a0e2"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "chore-add-provided-take-home-starter-4455b6c4",
+  "title": "Create README for live stream organizer assignment",
+  "owners": [
+    {
+      "name": "emreerhan",
+      "email": "halidemreerhan@gmail.com"
+    }
+  ],
+  "description": "A README file is created to outline a take-home assignment for building a live stream organizer that consumes events, constructs an incremental Directed Acyclic Graph (DAG) while handling out-of-order events, groups prompts into goals, and reports the DAG state."
+}

@@ -17,8 +17,17 @@
       "4455b6c4db765e1dbf81bd8ff9d3775acca52b08"
     ],
     "enriched": 7,
-    "complete": false,
-    "truncated": false
+    "complete": true,
+    "truncated": false,
+    "closed_at": "2026-08-07T08:04:59+00:00"
   },
+  "batches": [
+    {
+      "kind": "pre-init",
+      "at": "2026-08-07T08:04:59+00:00",
+      "imported": 7,
+      "enriched": 7
+    }
+  ],
   "pending": {}
 }

@@ -1,0 +1,9 @@
+{
+  "name": "generate-random-content-text-file-f8998e0d",
+  "title": "Generate random content text file",
+  "description": "create a random txt file",
+  "goal": "syncing-dirty-changes-70f6f08b",
+  "bases": [
+    "8679cf6d30238b4b44e674c1137e1cef794995be"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "syncing-dirty-changes-70f6f08b",
+  "title": "Syncing dirty changes",
+  "owners": [
+    {
+      "id": "dd054f3e-a27e-405e-827a-89d20f452f8c",
+      "username": "ved-dev",
+      "name": "ved-dev",
+      "email": "ved@merget.ai"
+    }
+  ],
+  "description": null,
+  "bases": [
+    "499885b34db1b543158a0c7b88897f026d47a0e2"
+  ]
+}

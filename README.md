@@ -78,6 +78,38 @@ python3 organizer.py --interval 0    # should also work at full speed
 
 Python 3.9+, standard library only, no external dependencies please.
 
+## Organizer usage
+
+Run the organizer from this directory:
+
+```bash
+python3 organizer.py
+python3 organizer.py --interval 0
+python3 organizer.py --interval 0 --full
+```
+
+The default output is a prompt-level goal summary; `--full` prints the complete
+subprompt forest. Both views always include unresolved and invalid relationship
+sections. A different feed can be selected with `--path`.
+
+For programmatic inspection, ingest event dictionaries one at a time and take a
+JSON-compatible snapshot at any point:
+
+```python
+from organizer import Organizer
+
+organizer = Organizer()
+organizer.add_event(event)
+state = organizer.snapshot()
+print(organizer.render(full=True))
+```
+
+Run the standard-library test suite with:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## Deliverables
 
 - Your code.

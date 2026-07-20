@@ -379,18 +379,115 @@ class Organizer:
                 elif not roots:
                     lines.append("    (no resolved roots; see detached section)")
                 for root_id in roots:
+                    self._render_subprompt(
+                        root_id, snapshot, lines, 2, set(), rendered
+                    )
+
+        detached = [
+            subprompt_id
+            for subprompt_id in snapshot["subprompts"]
+            if subprompt_id not in rendered
+        ]
+        if detached:
+            lines.append("")
+            lines.append("Detached or cyclic subprompts:")
+            for subprompt_id in detached:
+                if subprompt_id not in rendered:
+                    self._render_subprompt(
+                        subprompt_id, snapshot, lines, 1, set(), rendered
+                    )
+        return lines
+
+    def _render_subprompt(
+        self,
+        subprompt_id: str,
+        snapshot: Dict[str, Any],
+        lines: List[str],
+        depth: int,
+        active: Set[str],
+        rendered: Set[str],
+    ) -> None:
+        indent = "  " * depth
+        if subprompt_id in active:
+            lines.append("{}[cycle to {}]".format(indent, subprompt_id))
+            return
+        if subprompt_id in rendered:
+            lines.append("{}[already shown {}]".format(indent, subprompt_id))
+            return
+
+        subprompt = snapshot["subprompts"][subprompt_id]
+        lines.append(
+            "{}{}: {}".format(indent, subprompt_id, subprompt["headline"])
+        )
+        rendered.add(subprompt_id)
+        next_active = set(active)
+        next_active.add(subprompt_id)
+        for child_id in snapshot["children_by_parent"].get(subprompt_id, []):
+            self._render_subprompt(
+                child_id, snapshot, lines, depth + 1, next_active, rendered
+            )
+
+    @staticmethod
+    def _render_issues(snapshot: Dict[str, Any], lines: List[str]) -> None:
+        lines.append("")
+        unresolved = snapshot["unresolved"]
+        if unresolved:
+            lines.append("Unresolved references:")
+            for item in unresolved:
+                waits = ", ".join(
+                    "{} {}".format(reference["type"], reference["id"])
+                    for reference in item["waiting_for"]
+                )
+                lines.append(
+                    "  {} waiting for {}".format(item["subprompt_id"], waits)
+                )
+        else:
+            lines.append("Unresolved references: none")
+
+        invalid = snapshot["invalid_relationships"]
+        if invalid:
+            lines.append("Invalid relationships:")
+            for item in invalid:
+                lines.append(
+                    "  {} -> {}: parent prompt {} does not match {}".format(
+                        item["subprompt_id"],
+                        item["parent_id"],
+                        item["parent_prompt_id"],
+                        item["prompt_id"],
+                    )
+                )
+        else:
+            lines.append("Invalid relationships: none")
+
+    def _prompt_sort_key(self, prompt_id: str) -> Tuple[float, str]:
+        prompt = self.prompts_by_id[prompt_id]
+        return prompt.ts, prompt.id
+
+    def _subprompt_sort_key(self, subprompt_id: str) -> Tuple[float, str]:
+        subprompt = self.subprompts_by_id[subprompt_id]
+        return subprompt.ts, subprompt.id
+
+    def _sorted_subprompt_ids(self, ids: Set[str]) -> List[str]:
+        return sorted(ids, key=self._subprompt_sort_key)
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--path", default="events.json")
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Organize a stream of development activity events."
+    )
+    parser.add_argument(
+        "--path", default=str(Path(__file__).with_name("events.json"))
+    )
     parser.add_argument("--interval", type=float, default=0.1)
+    parser.add_argument(
+        "--full", action="store_true", help="print every prompt and subprompt"
+    )
     args = parser.parse_args()
 
     organizer = Organizer()
     for event in Streamer(args.path, args.interval).events():
         organizer.add_event(event)
-    organizer.snapshot()
+    print(organizer.render(full=args.full))
 
 
 if __name__ == "__main__":

@@ -2405,3 +2405,604 @@
   "prompt_id": "p54",
   "parent_id": "sp211",
   "ts": 48739,
+  "headline": "Document the migration",
+  "files": [
+   "src/components/CheckoutButton.tsx"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p55",
+  "session": "s-delta",
+  "ts": 48957,
+  "text": "Show billing history page"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp214",
+  "prompt_id": "p55",
+  "parent_id": null,
+  "ts": 48999,
+  "headline": "Handle edge cases in the render path",
+  "files": [
+   "src/server/webhooks.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp215",
+  "prompt_id": "p55",
+  "parent_id": "sp214",
+  "ts": 49031,
+  "headline": "Implement the component",
+  "files": [
+   "src/server/billing.ts",
+   "src/components/CheckoutButton.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp216",
+  "prompt_id": "p55",
+  "parent_id": "sp215",
+  "ts": 49115,
+  "headline": "Document the endpoint",
+  "files": [
+   "src/components/CheckoutButton.tsx",
+   "src/server/email/invoice.ts",
+   "src/server/billing.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p56",
+  "session": "s-delta",
+  "ts": 49480,
+  "text": "Integrate Stripe checkout"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp217",
+  "prompt_id": "p56",
+  "parent_id": null,
+  "ts": 49514,
+  "headline": "Implement the data model",
+  "files": [
+   "src/server/webhooks.ts",
+   "src/components/CheckoutButton.tsx",
+   "src/server/email/invoice.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp218",
+  "prompt_id": "p56",
+  "parent_id": "sp217",
+  "ts": 49534,
+  "headline": "Extract helper for the migration",
+  "files": [
+   "src/server/webhooks.ts",
+   "src/server/email/invoice.ts",
+   "src/components/CheckoutButton.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp219",
+  "prompt_id": "p56",
+  "parent_id": "sp218",
+  "ts": 49606,
+  "headline": "Refactor error handling",
+  "files": [
+   "src/server/webhooks.ts",
+   "src/server/email/invoice.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp220",
+  "prompt_id": "p56",
+  "parent_id": "sp219",
+  "ts": 49694,
+  "headline": "Fix regression in error handling",
+  "files": [
+   "src/server/email/invoice.ts",
+   "src/server/billing.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp221",
+  "prompt_id": "p56",
+  "parent_id": "sp220",
+  "ts": 49734,
+  "headline": "Implement error handling",
+  "files": [
+   "src/server/email/invoice.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p37",
+  "session": "s-gamma",
+  "ts": 50070,
+  "text": "Translate transactional emails (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp144",
+  "prompt_id": "p37",
+  "parent_id": null,
+  "ts": 50123,
+  "headline": "Refactor the state machine",
+  "files": [
+   "src/lib/i18n.ts",
+   "src/components/LocalePicker.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp145",
+  "prompt_id": "p37",
+  "parent_id": "sp144",
+  "ts": 50186,
+  "headline": "Optimize the migration",
+  "files": [
+   "src/locales/de.json",
+   "src/components/LocalePicker.tsx",
+   "src/locales/en.json"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp146",
+  "prompt_id": "p37",
+  "parent_id": "sp145",
+  "ts": 50203,
+  "headline": "Validate inputs for the state machine",
+  "files": [
+   "src/lib/i18n.ts",
+   "src/locales/de.json"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp148",
+  "prompt_id": "p37",
+  "parent_id": "sp147",
+  "ts": 50284,
+  "headline": "Refactor the client wrapper",
+  "files": [
+   "src/locales/en.json",
+   "src/locales/de.json"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp147",
+  "prompt_id": "p37",
+  "parent_id": "sp146",
+  "ts": 50224,
+  "headline": "Clean up the render path",
+  "files": [
+   "src/locales/en.json",
+   "src/locales/de.json"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p38",
+  "session": "s-gamma",
+  "ts": 50393,
+  "text": "Add a language picker to settings (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp149",
+  "prompt_id": "p38",
+  "parent_id": null,
+  "ts": 50447,
+  "headline": "Fix regression in the endpoint",
+  "files": [
+   "src/locales/de.json",
+   "src/components/LocalePicker.tsx",
+   "src/lib/i18n.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp150",
+  "prompt_id": "p38",
+  "parent_id": "sp149",
+  "ts": 50473,
+  "headline": "Add tests for the migration",
+  "files": [
+   "src/components/LocalePicker.tsx",
+   "src/lib/i18n.ts",
+   "src/locales/de.json"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p39",
+  "session": "s-gamma",
+  "ts": 50600,
+  "text": "Format dates per user locale (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp151",
+  "prompt_id": "p39",
+  "parent_id": null,
+  "ts": 50661,
+  "headline": "Document the background job",
+  "files": [
+   "src/locales/en.json",
+   "src/components/LocalePicker.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp152",
+  "prompt_id": "p39",
+  "parent_id": "sp151",
+  "ts": 50737,
+  "headline": "Add tests for the schema",
+  "files": [
+   "src/lib/i18n.ts",
+   "src/locales/en.json"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp153",
+  "prompt_id": "p39",
+  "parent_id": "sp151",
+  "ts": 50761,
+  "headline": "Validate inputs for the schema",
+  "files": [
+   "src/components/LocalePicker.tsx",
+   "src/locales/de.json",
+   "src/locales/en.json"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp155",
+  "prompt_id": "p39",
+  "parent_id": "sp154",
+  "ts": 50835,
+  "headline": "Validate inputs for the migration",
+  "files": [
+   "src/locales/en.json"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp154",
+  "prompt_id": "p39",
+  "parent_id": "sp153",
+  "ts": 50787,
+  "headline": "Scaffold error handling",
+  "files": [
+   "src/lib/i18n.ts",
+   "src/locales/en.json",
+   "src/locales/de.json"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp156",
+  "prompt_id": "p39",
+  "parent_id": "sp153",
+  "ts": 50910,
+  "headline": "Optimize the config",
+  "files": [
+   "src/lib/i18n.ts",
+   "src/locales/de.json",
+   "src/locales/en.json"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p59",
+  "session": "s-alpha",
+  "ts": 56655,
+  "text": "Add caching for expensive queries (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp227",
+  "prompt_id": "p59",
+  "parent_id": "sp226",
+  "ts": 56755,
+  "headline": "Scaffold error handling",
+  "files": [
+   "src/components/Dashboard.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp226",
+  "prompt_id": "p59",
+  "parent_id": null,
+  "ts": 56730,
+  "headline": "Clean up the data model",
+  "files": [
+   "src/lib/memo.ts",
+   "src/components/Dashboard.tsx",
+   "src/server/cache.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp228",
+  "prompt_id": "p59",
+  "parent_id": "sp227",
+  "ts": 56840,
+  "headline": "Optimize the background job",
+  "files": [
+   "src/server/cache.ts",
+   "src/components/Dashboard.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp229",
+  "prompt_id": "p59",
+  "parent_id": "sp228",
+  "ts": 56885,
+  "headline": "Scaffold the config",
+  "files": [
+   "src/lib/memo.ts",
+   "src/server/cache.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p60",
+  "session": "s-alpha",
+  "ts": 57001,
+  "text": "Add a request timing budget (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp230",
+  "prompt_id": "p60",
+  "parent_id": null,
+  "ts": 57084,
+  "headline": "Scaffold the retry logic",
+  "files": [
+   "src/components/Dashboard.tsx",
+   "src/server/db/queries.ts",
+   "src/server/cache.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp231",
+  "prompt_id": "p60",
+  "parent_id": "sp230",
+  "ts": 57136,
+  "headline": "Extract helper for the endpoint",
+  "files": [
+   "src/server/db/queries.ts",
+   "src/server/cache.ts",
+   "src/components/Dashboard.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp232",
+  "prompt_id": "p60",
+  "parent_id": "sp231",
+  "ts": 57174,
+  "headline": "Wire up the background job",
+  "files": [
+   "src/server/cache.ts",
+   "src/server/db/queries.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp233",
+  "prompt_id": "p60",
+  "parent_id": "sp232",
+  "ts": 57258,
+  "headline": "Document the background job",
+  "files": [
+   "src/lib/memo.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp234",
+  "prompt_id": "p60",
+  "parent_id": "sp231",
+  "ts": 57333,
+  "headline": "Handle edge cases in error handling",
+  "files": [
+   "src/server/cache.ts",
+   "src/components/Dashboard.tsx",
+   "src/lib/memo.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p61",
+  "session": "s-alpha",
+  "ts": 57569,
+  "text": "Fix the slow dashboard load (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp236",
+  "prompt_id": "p61",
+  "parent_id": "sp235",
+  "ts": 57657,
+  "headline": "Document the migration",
+  "files": [
+   "src/components/Dashboard.tsx",
+   "src/server/db/queries.ts",
+   "src/lib/memo.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp235",
+  "prompt_id": "p61",
+  "parent_id": null,
+  "ts": 57597,
+  "headline": "Optimize the schema",
+  "files": [
+   "src/components/Dashboard.tsx",
+   "src/server/cache.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp237",
+  "prompt_id": "p61",
+  "parent_id": "sp236",
+  "ts": 57733,
+  "headline": "Implement the component",
+  "files": [
+   "src/lib/memo.ts",
+   "src/server/cache.ts",
+   "src/components/Dashboard.tsx"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p74",
+  "session": "s-delta",
+  "ts": 58473,
+  "text": "Queue large exports as background jobs (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp288",
+  "prompt_id": "p74",
+  "parent_id": null,
+  "ts": 58552,
+  "headline": "Optimize the render path",
+  "files": [
+   "src/server/export/csv.ts",
+   "src/components/ExportDialog.tsx",
+   "src/server/storage.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp290",
+  "prompt_id": "p74",
+  "parent_id": "sp289",
+  "ts": 58696,
+  "headline": "Implement the render path",
+  "files": [
+   "src/components/ExportDialog.tsx",
+   "src/server/storage.ts",
+   "src/server/export/queue.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp289",
+  "prompt_id": "p74",
+  "parent_id": "sp288",
+  "ts": 58633,
+  "headline": "Refactor the background job",
+  "files": [
+   "src/server/storage.ts",
+   "src/components/ExportDialog.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp292",
+  "prompt_id": "p74",
+  "parent_id": "sp291",
+  "ts": 58797,
+  "headline": "Clean up the config",
+  "files": [
+   "src/server/storage.ts",
+   "src/server/export/queue.ts",
+   "src/components/ExportDialog.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp291",
+  "prompt_id": "p74",
+  "parent_id": "sp290",
+  "ts": 58744,
+  "headline": "Refactor the config",
+  "files": [
+   "src/components/ExportDialog.tsx",
+   "src/server/export/csv.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p75",
+  "session": "s-delta",
+  "ts": 59035,
+  "text": "Add PDF export option (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp293",
+  "prompt_id": "p75",
+  "parent_id": null,
+  "ts": 59085,
+  "headline": "Add tests for the component",
+  "files": [
+   "src/server/storage.ts",
+   "src/server/export/queue.ts",
+   "src/components/ExportDialog.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp295",
+  "prompt_id": "p75",
+  "parent_id": "sp294",
+  "ts": 59189,
+  "headline": "Clean up the render path",
+  "files": [
+   "src/server/export/queue.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp294",
+  "prompt_id": "p75",
+  "parent_id": "sp293",
+  "ts": 59118,
+  "headline": "Add tests for the endpoint",
+  "files": [
+   "src/server/export/csv.ts",
+   "src/server/export/queue.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp296",
+  "prompt_id": "p75",
+  "parent_id": "sp295",
+  "ts": 59272,
+  "headline": "Document the schema",
+  "files": [
+   "src/server/export/queue.ts",
+   "src/server/export/csv.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp298",
+  "prompt_id": "p75",
+  "parent_id": "sp295",
+  "ts": 59383,
+  "headline": "Clean up the render path",
+  "files": [
+   "src/server/export/queue.ts"

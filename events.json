@@ -1218,3 +1218,600 @@
   "prompt_id": "p26",
   "parent_id": "sp98",
   "ts": 24518,
+  "headline": "Refactor the migration",
+  "files": [
+   "docs/api.md"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p24",
+  "session": "s-gamma",
+  "ts": 24626,
+  "text": "Scan uploads for malware (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp101",
+  "prompt_id": "p26",
+  "parent_id": "sp100",
+  "ts": 24619,
+  "headline": "Implement the retry logic",
+  "files": [
+   "src/server/api/v1.ts",
+   "src/server/api/keys.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp89",
+  "prompt_id": "p24",
+  "parent_id": "sp88",
+  "ts": 24737,
+  "headline": "Extract helper for the schema",
+  "files": [
+   "src/server/thumbnails.ts",
+   "src/components/Dropzone.tsx",
+   "src/server/upload.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp88",
+  "prompt_id": "p24",
+  "parent_id": null,
+  "ts": 24663,
+  "headline": "Clean up the background job",
+  "files": [
+   "src/server/thumbnails.ts",
+   "src/server/virus_scan.ts",
+   "src/components/Dropzone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp90",
+  "prompt_id": "p24",
+  "parent_id": "sp89",
+  "ts": 24763,
+  "headline": "Fix regression in the config",
+  "files": [
+   "src/server/virus_scan.ts",
+   "src/components/Dropzone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp102",
+  "prompt_id": "p26",
+  "parent_id": "sp101",
+  "ts": 24707,
+  "headline": "Fix regression in the render path",
+  "files": [
+   "src/server/api/ratelimit.ts",
+   "src/server/api/v1.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp91",
+  "prompt_id": "p24",
+  "parent_id": "sp90",
+  "ts": 24781,
+  "headline": "Handle edge cases in the data model",
+  "files": [
+   "src/components/Dropzone.tsx",
+   "src/server/virus_scan.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp92",
+  "prompt_id": "p24",
+  "parent_id": "sp91",
+  "ts": 24829,
+  "headline": "Optimize the schema",
+  "files": [
+   "src/server/upload.ts",
+   "src/server/thumbnails.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p9",
+  "session": "s-alpha",
+  "ts": 32464,
+  "text": "Cache dependencies between CI runs (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp32",
+  "prompt_id": "p9",
+  "parent_id": null,
+  "ts": 32519,
+  "headline": "Refactor error handling",
+  "files": [
+   ".github/workflows/ci.yml",
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp33",
+  "prompt_id": "p9",
+  "parent_id": "sp32",
+  "ts": 32572,
+  "headline": "Fix regression in the migration",
+  "files": [
+   "tests/integration/test_checkout_flow.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp34",
+  "prompt_id": "p9",
+  "parent_id": "sp33",
+  "ts": 32645,
+  "headline": "Optimize the component",
+  "files": [
+   ".github/workflows/ci.yml"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p10",
+  "session": "s-alpha",
+  "ts": 32964,
+  "text": "Quarantine known-flaky tests (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp35",
+  "prompt_id": "p10",
+  "parent_id": null,
+  "ts": 32995,
+  "headline": "Handle edge cases in the component",
+  "files": [
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp36",
+  "prompt_id": "p10",
+  "parent_id": "sp35",
+  "ts": 33046,
+  "headline": "Implement the render path",
+  "files": [
+   "tests/helpers/wait.py",
+   "tests/conftest.py",
+   "tests/integration/test_checkout_flow.py"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p29",
+  "session": "s-beta",
+  "ts": 33027,
+  "text": "Add workspace deletion with grace period"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp110",
+  "prompt_id": "p29",
+  "parent_id": null,
+  "ts": 33075,
+  "headline": "Validate inputs for the client wrapper",
+  "files": [
+   "src/server/workspace.ts",
+   "src/components/DangerZone.tsx",
+   "src/components/SettingsPage.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp38",
+  "prompt_id": "p10",
+  "parent_id": "sp37",
+  "ts": 33160,
+  "headline": "Clean up the background job",
+  "files": [
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp37",
+  "prompt_id": "p10",
+  "parent_id": "sp36",
+  "ts": 33131,
+  "headline": "Validate inputs for the component",
+  "files": [
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp112",
+  "prompt_id": "p29",
+  "parent_id": "sp110",
+  "ts": 33192,
+  "headline": "Add tests for the client wrapper",
+  "files": [
+   "src/server/domains.ts",
+   "src/server/workspace.ts",
+   "src/components/SettingsPage.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp111",
+  "prompt_id": "p29",
+  "parent_id": "sp110",
+  "ts": 33159,
+  "headline": "Refactor the retry logic",
+  "files": [
+   "src/server/domains.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p11",
+  "session": "s-alpha",
+  "ts": 33364,
+  "text": "Add test result reporting to PRs (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp39",
+  "prompt_id": "p11",
+  "parent_id": null,
+  "ts": 33405,
+  "headline": "Clean up the migration",
+  "files": [
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp40",
+  "prompt_id": "p11",
+  "parent_id": "sp39",
+  "ts": 33484,
+  "headline": "Fix regression in error handling",
+  "files": [
+   "tests/integration/test_checkout_flow.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp41",
+  "prompt_id": "p11",
+  "parent_id": "sp40",
+  "ts": 33553,
+  "headline": "Scaffold the endpoint",
+  "files": [
+   ".github/workflows/ci.yml",
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p30",
+  "session": "s-beta",
+  "ts": 33491,
+  "text": "Let owners transfer ownership"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp114",
+  "prompt_id": "p30",
+  "parent_id": "sp113",
+  "ts": 33577,
+  "headline": "Extract helper for the schema",
+  "files": [
+   "src/server/domains.ts",
+   "src/components/SettingsPage.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp115",
+  "prompt_id": "p30",
+  "parent_id": "sp114",
+  "ts": 33603,
+  "headline": "Validate inputs for the client wrapper",
+  "files": [
+   "src/components/SettingsPage.tsx",
+   "src/server/domains.ts",
+   "src/server/workspace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp113",
+  "prompt_id": "p30",
+  "parent_id": null,
+  "ts": 33557,
+  "headline": "Add tests for the background job",
+  "files": [
+   "src/components/DangerZone.tsx",
+   "src/server/workspace.ts",
+   "src/components/SettingsPage.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp42",
+  "prompt_id": "p11",
+  "parent_id": "sp41",
+  "ts": 33601,
+  "headline": "Fix regression in the background job",
+  "files": [
+   "tests/conftest.py",
+   "tests/helpers/wait.py",
+   "tests/integration/test_checkout_flow.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp116",
+  "prompt_id": "p30",
+  "parent_id": "sp113",
+  "ts": 33691,
+  "headline": "Fix regression in the background job",
+  "files": [
+   "src/components/DangerZone.tsx",
+   "src/server/workspace.ts",
+   "src/components/SettingsPage.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp43",
+  "prompt_id": "p11",
+  "parent_id": "sp41",
+  "ts": 33630,
+  "headline": "Implement the background job",
+  "files": [
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp44",
+  "prompt_id": "p11",
+  "parent_id": "sp43",
+  "ts": 33719,
+  "headline": "Extract helper for the data model",
+  "files": [
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p12",
+  "session": "s-alpha",
+  "ts": 33965,
+  "text": "Speed up the CI pipeline (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp45",
+  "prompt_id": "p12",
+  "parent_id": null,
+  "ts": 34025,
+  "headline": "Refactor the retry logic",
+  "files": [
+   "tests/integration/test_checkout_flow.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp46",
+  "prompt_id": "p12",
+  "parent_id": "sp45",
+  "ts": 34085,
+  "headline": "Document the state machine",
+  "files": [
+   ".github/workflows/ci.yml",
+   "tests/integration/test_checkout_flow.py",
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p31",
+  "session": "s-beta",
+  "ts": 34050,
+  "text": "Redesign the settings page"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp117",
+  "prompt_id": "p31",
+  "parent_id": null,
+  "ts": 34127,
+  "headline": "Wire up the render path",
+  "files": [
+   "src/components/DangerZone.tsx",
+   "src/server/workspace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp118",
+  "prompt_id": "p31",
+  "parent_id": "sp117",
+  "ts": 34183,
+  "headline": "Validate inputs for the component",
+  "files": [
+   "src/server/domains.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp119",
+  "prompt_id": "p31",
+  "parent_id": "sp118",
+  "ts": 34250,
+  "headline": "Add tests for the retry logic",
+  "files": [
+   "src/components/SettingsPage.tsx",
+   "src/server/workspace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp120",
+  "prompt_id": "p31",
+  "parent_id": "sp119",
+  "ts": 34276,
+  "headline": "Handle edge cases in the component",
+  "files": [
+   "src/components/SettingsPage.tsx",
+   "src/server/domains.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp121",
+  "prompt_id": "p31",
+  "parent_id": "sp120",
+  "ts": 34360,
+  "headline": "Scaffold the config",
+  "files": [
+   "src/server/domains.ts",
+   "src/components/DangerZone.tsx",
+   "src/server/workspace.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p32",
+  "session": "s-beta",
+  "ts": 34740,
+  "text": "Add a danger zone section"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp122",
+  "prompt_id": "p32",
+  "parent_id": null,
+  "ts": 34761,
+  "headline": "Refactor error handling",
+  "files": [
+   "src/server/workspace.ts",
+   "src/components/DangerZone.tsx",
+   "src/server/domains.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp124",
+  "prompt_id": "p32",
+  "parent_id": "sp123",
+  "ts": 34892,
+  "headline": "Document the state machine",
+  "files": [
+   "src/server/workspace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp123",
+  "prompt_id": "p32",
+  "parent_id": "sp122",
+  "ts": 34838,
+  "headline": "Wire up the endpoint",
+  "files": [
+   "src/server/workspace.ts",
+   "src/server/domains.ts",
+   "src/components/SettingsPage.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp126",
+  "prompt_id": "p32",
+  "parent_id": "sp125",
+  "ts": 34973,
+  "headline": "Add tests for the state machine",
+  "files": [
+   "src/components/DangerZone.tsx",
+   "src/components/SettingsPage.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp125",
+  "prompt_id": "p32",
+  "parent_id": "sp124",
+  "ts": 34921,
+  "headline": "Wire up the retry logic",
+  "files": [
+   "src/components/DangerZone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp103",
+  "prompt_id": "p27",
+  "parent_id": null,
+  "ts": 36280,
+  "headline": "Optimize the retry logic",
+  "files": [
+   "src/components/OnboardingWizard.tsx",
+   "src/server/analytics.ts",
+   "src/components/Tour.tsx"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p27",
+  "session": "s-gamma",
+  "ts": 36256,
+  "text": "Build a first-run onboarding wizard (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp104",
+  "prompt_id": "p27",
+  "parent_id": "sp103",
+  "ts": 36367,
+  "headline": "Add tests for the component",
+  "files": [
+   "src/components/OnboardingWizard.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp105",
+  "prompt_id": "p27",
+  "parent_id": "sp104",
+  "ts": 36453,
+  "headline": "Optimize the client wrapper",
+  "files": [
+   "src/server/invites.ts",
+   "src/components/Tour.tsx",
+   "src/server/analytics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp106",
+  "prompt_id": "p27",
+  "parent_id": "sp105",
+  "ts": 36525,
+  "headline": "Add tests for the client wrapper",
+  "files": [
+   "src/components/Tour.tsx",
+   "src/server/analytics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp107",
+  "prompt_id": "p27",
+  "parent_id": "sp106",
+  "ts": 36547,

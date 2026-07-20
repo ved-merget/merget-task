@@ -93,10 +93,292 @@ class Goal:
 class Organizer:
     """Maintain an inspectable development graph as events arrive."""
 
-    def snapshot(self):
-        """Return or print the current state of the DAG, callable at any
-        point mid-stream. Include orphaned events still awaiting parents."""
-        raise NotImplementedError
+    def __init__(self) -> None:
+        self.prompts_by_id: Dict[str, Prompt] = {}
+        self.subprompts_by_id: Dict[str, Subprompt] = {}
+        self.subprompts_by_prompt_id: Dict[str, Set[str]] = defaultdict(set)
+        self.children_by_parent_id: Dict[str, Set[str]] = defaultdict(set)
+        self.roots_by_prompt_id: Dict[str, Set[str]] = defaultdict(set)
+        self.waiting_for_prompt: Dict[str, Set[str]] = defaultdict(set)
+        self.waiting_for_parent: Dict[str, Set[str]] = defaultdict(set)
+        self.invalid_parent_by_child_id: Dict[str, Dict[str, str]] = {}
+        self.goals_by_id: Dict[str, Goal] = {}
+        self.goal_by_prompt_id: Dict[str, str] = {}
+
+    def add_event(self, event: Mapping[str, Any]) -> bool:
+        """Ingest one event atomically.
+
+        Returns ``True`` when a new event is added and ``False`` for an exact
+        duplicate. Invalid input and conflicting duplicate IDs raise
+        ``ValueError`` before graph state is changed.
+        """
+        if not isinstance(event, Mapping):
+            raise ValueError("event must be a mapping")
+        event_type = event.get("type")
+        if event_type == "prompt":
+            prompt = Prompt.from_event(event)
+            return self._add_prompt(prompt)
+        if event_type == "subprompt":
+            subprompt = Subprompt.from_event(event)
+            return self._add_subprompt(subprompt)
+        raise ValueError("unsupported event type: {!r}".format(event_type))
+
+    def _add_prompt(self, prompt: Prompt) -> bool:
+        current = self.prompts_by_id.get(prompt.id)
+        if current is not None:
+            if current == prompt:
+                return False
+            raise ValueError("conflicting prompt ID: {}".format(prompt.id))
+
+        self.prompts_by_id[prompt.id] = prompt
+        self.waiting_for_prompt.pop(prompt.id, None)
+        self._infer_goals()
+        return True
+
+    def _add_subprompt(self, subprompt: Subprompt) -> bool:
+        current = self.subprompts_by_id.get(subprompt.id)
+        if current is not None:
+            if current == subprompt:
+                return False
+            raise ValueError("conflicting subprompt ID: {}".format(subprompt.id))
+
+        self.subprompts_by_id[subprompt.id] = subprompt
+        self.subprompts_by_prompt_id[subprompt.prompt_id].add(subprompt.id)
+
+        if subprompt.prompt_id not in self.prompts_by_id:
+            self.waiting_for_prompt[subprompt.prompt_id].add(subprompt.id)
+
+        if subprompt.parent_id is None:
+            self.roots_by_prompt_id[subprompt.prompt_id].add(subprompt.id)
+        else:
+            self._resolve_parent(subprompt)
+
+        waiting_children = self.waiting_for_parent.pop(subprompt.id, set())
+        for child_id in waiting_children:
+            self._attach_to_parent(self.subprompts_by_id[child_id], subprompt)
+        return True
+
+    def _resolve_parent(self, child: Subprompt) -> None:
+        assert child.parent_id is not None
+        parent = self.subprompts_by_id.get(child.parent_id)
+        if parent is None:
+            self.waiting_for_parent[child.parent_id].add(child.id)
+            return
+        self._attach_to_parent(child, parent)
+
+    def _attach_to_parent(self, child: Subprompt, parent: Subprompt) -> None:
+        if child.prompt_id != parent.prompt_id:
+            self.invalid_parent_by_child_id[child.id] = {
+                "subprompt_id": child.id,
+                "parent_id": parent.id,
+                "prompt_id": child.prompt_id,
+                "parent_prompt_id": parent.prompt_id,
+                "reason": "parent belongs to a different prompt",
+            }
+            return
+        self.children_by_parent_id[parent.id].add(child.id)
+
+    def _infer_goals(self) -> None:
+        prompts_by_session: Dict[str, List[Prompt]] = defaultdict(list)
+        for prompt in self.prompts_by_id.values():
+            prompts_by_session[prompt.session].append(prompt)
+
+        goals: Dict[str, Goal] = {}
+        membership: Dict[str, str] = {}
+        for session in sorted(prompts_by_session):
+            ordered = sorted(
+                prompts_by_session[session], key=lambda item: (item.ts, item.id)
+            )
+            segment: List[Prompt] = []
+            for prompt in ordered:
+                if segment and prompt.ts - segment[-1].ts > GOAL_GAP:
+                    self._record_goal(segment, goals, membership)
+                    segment = []
+                segment.append(prompt)
+            if segment:
+                self._record_goal(segment, goals, membership)
+
+        self.goals_by_id = goals
+        self.goal_by_prompt_id = membership
+
+    @staticmethod
+    def _record_goal(
+        prompts: List[Prompt],
+        goals: Dict[str, Goal],
+        membership: Dict[str, str],
+    ) -> None:
+        first = prompts[0]
+        goal_id = "goal:{}:{}".format(first.session, first.id)
+        name = " ".join(first.text.split())
+        if len(name) > GOAL_NAME_LIMIT:
+            name = name[: GOAL_NAME_LIMIT - 3].rstrip() + "..."
+        prompt_ids = tuple(prompt.id for prompt in prompts)
+        goals[goal_id] = Goal(goal_id, first.session, name, prompt_ids)
+        for prompt_id in prompt_ids:
+            membership[prompt_id] = goal_id
+
+    def snapshot(self) -> Dict[str, Any]:
+        """Return a fresh, JSON-serializable view of current graph state."""
+        prompt_order = sorted(
+            self.prompts_by_id.values(), key=lambda item: (item.ts, item.id)
+        )
+        subprompt_order = sorted(
+            self.subprompts_by_id.values(), key=lambda item: (item.ts, item.id)
+        )
+        goal_order = sorted(
+            self.goals_by_id.values(),
+            key=lambda goal: self._prompt_sort_key(goal.prompt_ids[0]),
+        )
+
+        prompts: Dict[str, Dict[str, Any]] = {}
+        for prompt in prompt_order:
+            item = asdict(prompt)
+            item["goal_id"] = self.goal_by_prompt_id[prompt.id]
+            item["subprompt_ids"] = self._sorted_subprompt_ids(
+                self.subprompts_by_prompt_id.get(prompt.id, set())
+            )
+            prompts[prompt.id] = item
+
+        subprompts: Dict[str, Dict[str, Any]] = {}
+        for subprompt in subprompt_order:
+            item = asdict(subprompt)
+            item["files"] = list(subprompt.files)
+            item["children_ids"] = self._sorted_subprompt_ids(
+                self.children_by_parent_id.get(subprompt.id, set())
+            )
+            subprompts[subprompt.id] = item
+
+        unresolved: List[Dict[str, Any]] = []
+        promptless: List[str] = []
+        parentless: List[str] = []
+        for subprompt in subprompt_order:
+            waiting_for = []
+            if subprompt.prompt_id not in self.prompts_by_id:
+                promptless.append(subprompt.id)
+                waiting_for.append({"type": "prompt", "id": subprompt.prompt_id})
+            if (
+                subprompt.parent_id is not None
+                and subprompt.parent_id not in self.subprompts_by_id
+            ):
+                parentless.append(subprompt.id)
+                waiting_for.append({"type": "parent", "id": subprompt.parent_id})
+            if waiting_for:
+                unresolved.append(
+                    {"subprompt_id": subprompt.id, "waiting_for": waiting_for}
+                )
+
+        roots = {
+            prompt_id: self._sorted_subprompt_ids(ids)
+            for prompt_id, ids in sorted(self.roots_by_prompt_id.items())
+            if ids
+        }
+        children = {
+            parent_id: self._sorted_subprompt_ids(ids)
+            for parent_id, ids in sorted(self.children_by_parent_id.items())
+            if ids
+        }
+        goals = []
+        for goal in goal_order:
+            item = asdict(goal)
+            item["prompt_ids"] = list(goal.prompt_ids)
+            goals.append(item)
+
+        return {
+            "counts": {
+                "events": len(prompts) + len(subprompts),
+                "goals": len(goals),
+                "prompts": len(prompts),
+                "subprompts": len(subprompts),
+                "unresolved_subprompts": len(unresolved),
+                "invalid_relationships": len(self.invalid_parent_by_child_id),
+            },
+            "goals": goals,
+            "prompts": prompts,
+            "subprompts": subprompts,
+            "roots_by_prompt": roots,
+            "children_by_parent": children,
+            "promptless_subprompt_ids": promptless,
+            "parentless_subprompt_ids": parentless,
+            "unresolved": unresolved,
+            "invalid_relationships": [
+                dict(self.invalid_parent_by_child_id[child_id])
+                for child_id in self._sorted_subprompt_ids(
+                    set(self.invalid_parent_by_child_id)
+                )
+            ],
+        }
+
+    def render(self, full: bool = False) -> str:
+        """Render the current state as a deterministic human-readable view."""
+        snapshot = self.snapshot()
+        if full:
+            lines = self._render_full(snapshot)
+        else:
+            lines = self._render_summary(snapshot)
+        self._render_issues(snapshot, lines)
+        return "\n".join(lines)
+
+    def _render_summary(self, snapshot: Dict[str, Any]) -> List[str]:
+        counts = snapshot["counts"]
+        lines = [
+            "Development graph summary (summarized; use --full for all subprompts)",
+            "{} goals, {} prompts, {} subprompts, {} events".format(
+                counts["goals"],
+                counts["prompts"],
+                counts["subprompts"],
+                counts["events"],
+            ),
+        ]
+        for goal in snapshot["goals"]:
+            prompt_ids = goal["prompt_ids"]
+            subprompt_count = sum(
+                len(snapshot["prompts"][prompt_id]["subprompt_ids"])
+                for prompt_id in prompt_ids
+            )
+            lines.append("")
+            lines.append(
+                "Goal: {} ({} prompts, {} subprompts)".format(
+                    goal["name"], len(prompt_ids), subprompt_count
+                )
+            )
+            for prompt_id in prompt_ids:
+                prompt = snapshot["prompts"][prompt_id]
+                lines.append(
+                    "  Prompt {}: {} ({} subprompts)".format(
+                        prompt_id, prompt["text"], len(prompt["subprompt_ids"])
+                    )
+                )
+        return lines
+
+    def _render_full(self, snapshot: Dict[str, Any]) -> List[str]:
+        counts = snapshot["counts"]
+        lines = [
+            "Development graph (complete)",
+            "{} goals, {} prompts, {} subprompts, {} events".format(
+                counts["goals"],
+                counts["prompts"],
+                counts["subprompts"],
+                counts["events"],
+            ),
+        ]
+        rendered: Set[str] = set()
+
+        for goal in snapshot["goals"]:
+            lines.append("")
+            lines.append(
+                "Goal: {} ({} prompts)".format(
+                    goal["name"], len(goal["prompt_ids"])
+                )
+            )
+            for prompt_id in goal["prompt_ids"]:
+                prompt = snapshot["prompts"][prompt_id]
+                lines.append("  Prompt {}: {}".format(prompt_id, prompt["text"]))
+                roots = snapshot["roots_by_prompt"].get(prompt_id, [])
+                if not prompt["subprompt_ids"]:
+                    lines.append("    (no subprompts)")
+                elif not roots:
+                    lines.append("    (no resolved roots; see detached section)")
+                for root_id in roots:
 
 
 def main():

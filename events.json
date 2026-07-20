@@ -605,3 +605,616 @@
   "headline": "Wire up the render path",
   "files": [
    "src/server/metrics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp67",
+  "prompt_id": "p18",
+  "parent_id": null,
+  "ts": 17959,
+  "headline": "Fix regression in error handling",
+  "files": [
+   "ops/alerts.yml"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p18",
+  "session": "s-beta",
+  "ts": 17884,
+  "text": "Add structured logging to the API"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp68",
+  "prompt_id": "p18",
+  "parent_id": "sp67",
+  "ts": 18040,
+  "headline": "Fix regression in the retry logic",
+  "files": [
+   "ops/alerts.yml"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp69",
+  "prompt_id": "p18",
+  "parent_id": "sp67",
+  "ts": 18111,
+  "headline": "Refactor error handling",
+  "files": [
+   "ops/alerts.yml",
+   "src/server/metrics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp71",
+  "prompt_id": "p19",
+  "parent_id": "sp70",
+  "ts": 18269,
+  "headline": "Extract helper for the state machine",
+  "files": [
+   "src/server/metrics.ts",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp70",
+  "prompt_id": "p19",
+  "parent_id": null,
+  "ts": 18246,
+  "headline": "Refactor the state machine",
+  "files": [
+   "src/server/middleware/trace.ts",
+   "ops/alerts.yml",
+   "src/server/log.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p19",
+  "session": "s-beta",
+  "ts": 18212,
+  "text": "Redact secrets from log output"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp72",
+  "prompt_id": "p19",
+  "parent_id": "sp71",
+  "ts": 18291,
+  "headline": "Extract helper for the state machine",
+  "files": [
+   "src/server/log.ts",
+   "ops/alerts.yml",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p20",
+  "session": "s-beta",
+  "ts": 18595,
+  "text": "Add request tracing across services"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp73",
+  "prompt_id": "p20",
+  "parent_id": null,
+  "ts": 18655,
+  "headline": "Add tests for the state machine",
+  "files": [
+   "src/server/middleware/trace.ts",
+   "src/server/metrics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp74",
+  "prompt_id": "p20",
+  "parent_id": "sp73",
+  "ts": 18698,
+  "headline": "Add tests for the state machine",
+  "files": [
+   "src/server/log.ts",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p7",
+  "session": "s-alpha",
+  "ts": 21365,
+  "text": "Add sample data for new workspaces (follow-ups)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp25",
+  "prompt_id": "p7",
+  "parent_id": null,
+  "ts": 21407,
+  "headline": "Extract helper for the endpoint",
+  "files": [
+   "src/server/analytics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp26",
+  "prompt_id": "p7",
+  "parent_id": "sp25",
+  "ts": 21422,
+  "headline": "Extract helper for error handling",
+  "files": [
+   "src/components/Tour.tsx",
+   "src/server/invites.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp28",
+  "prompt_id": "p7",
+  "parent_id": "sp27",
+  "ts": 21550,
+  "headline": "Optimize the schema",
+  "files": [
+   "src/components/OnboardingWizard.tsx",
+   "src/components/Tour.tsx",
+   "src/server/invites.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp29",
+  "prompt_id": "p7",
+  "parent_id": "sp26",
+  "ts": 21572,
+  "headline": "Document the background job",
+  "files": [
+   "src/components/OnboardingWizard.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp27",
+  "prompt_id": "p7",
+  "parent_id": "sp26",
+  "ts": 21508,
+  "headline": "Fix regression in the data model",
+  "files": [
+   "src/components/Tour.tsx"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p8",
+  "session": "s-alpha",
+  "ts": 21892,
+  "text": "Send a welcome email sequence (follow-ups)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp30",
+  "prompt_id": "p8",
+  "parent_id": null,
+  "ts": 21930,
+  "headline": "Wire up the client wrapper",
+  "files": [
+   "src/server/invites.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp31",
+  "prompt_id": "p8",
+  "parent_id": "sp30",
+  "ts": 21996,
+  "headline": "Wire up the client wrapper",
+  "files": [
+   "src/components/OnboardingWizard.tsx"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p33",
+  "session": "s-delta",
+  "ts": 22536,
+  "text": "Add per-endpoint latency metrics (round 2)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp128",
+  "prompt_id": "p33",
+  "parent_id": "sp127",
+  "ts": 22684,
+  "headline": "Handle edge cases in the background job",
+  "files": [
+   "src/server/log.ts",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp127",
+  "prompt_id": "p33",
+  "parent_id": null,
+  "ts": 22616,
+  "headline": "Clean up the data model",
+  "files": [
+   "ops/alerts.yml"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp129",
+  "prompt_id": "p33",
+  "parent_id": "sp128",
+  "ts": 22737,
+  "headline": "Optimize the retry logic",
+  "files": [
+   "src/server/middleware/trace.ts",
+   "src/server/metrics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp132",
+  "prompt_id": "p33",
+  "parent_id": "sp131",
+  "ts": 22879,
+  "headline": "Fix regression in the schema",
+  "files": [
+   "src/server/metrics.ts",
+   "ops/alerts.yml"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp130",
+  "prompt_id": "p33",
+  "parent_id": "sp129",
+  "ts": 22820,
+  "headline": "Handle edge cases in the background job",
+  "files": [
+   "src/server/metrics.ts",
+   "src/server/middleware/trace.ts",
+   "ops/alerts.yml"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp131",
+  "prompt_id": "p33",
+  "parent_id": "sp130",
+  "ts": 22859,
+  "headline": "Refactor the client wrapper",
+  "files": [
+   "src/server/middleware/trace.ts",
+   "src/server/metrics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp134",
+  "prompt_id": "p34",
+  "parent_id": "sp133",
+  "ts": 23449,
+  "headline": "Document the render path",
+  "files": [
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p34",
+  "session": "s-delta",
+  "ts": 23344,
+  "text": "Add request tracing across services (round 2)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp133",
+  "prompt_id": "p34",
+  "parent_id": null,
+  "ts": 23422,
+  "headline": "Scaffold the data model",
+  "files": [
+   "ops/alerts.yml",
+   "src/server/log.ts",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp135",
+  "prompt_id": "p34",
+  "parent_id": "sp134",
+  "ts": 23516,
+  "headline": "Implement the component",
+  "files": [
+   "ops/alerts.yml",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p21",
+  "session": "s-gamma",
+  "ts": 23526,
+  "text": "Generate image thumbnails (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp75",
+  "prompt_id": "p21",
+  "parent_id": null,
+  "ts": 23544,
+  "headline": "Extract helper for the client wrapper",
+  "files": [
+   "src/server/upload.ts",
+   "src/server/virus_scan.ts",
+   "src/components/Dropzone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp77",
+  "prompt_id": "p21",
+  "parent_id": "sp76",
+  "ts": 23639,
+  "headline": "Fix regression in the migration",
+  "files": [
+   "src/server/virus_scan.ts",
+   "src/components/Dropzone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp76",
+  "prompt_id": "p21",
+  "parent_id": "sp75",
+  "ts": 23576,
+  "headline": "Fix regression in the data model",
+  "files": [
+   "src/server/thumbnails.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp79",
+  "prompt_id": "p21",
+  "parent_id": "sp78",
+  "ts": 23766,
+  "headline": "Wire up the retry logic",
+  "files": [
+   "src/server/upload.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp94",
+  "prompt_id": "p25",
+  "parent_id": "sp93",
+  "ts": 23803,
+  "headline": "Wire up error handling",
+  "files": [
+   "src/server/api/keys.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p25",
+  "session": "s-beta",
+  "ts": 23700,
+  "text": "Support pagination cursors (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp93",
+  "prompt_id": "p25",
+  "parent_id": null,
+  "ts": 23786,
+  "headline": "Refactor the schema",
+  "files": [
+   "src/server/api/keys.ts",
+   "src/server/api/ratelimit.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp78",
+  "prompt_id": "p21",
+  "parent_id": "sp77",
+  "ts": 23707,
+  "headline": "Wire up the render path",
+  "files": [
+   "src/server/upload.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp80",
+  "prompt_id": "p21",
+  "parent_id": "sp79",
+  "ts": 23812,
+  "headline": "Scaffold the client wrapper",
+  "files": [
+   "src/components/Dropzone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp95",
+  "prompt_id": "p25",
+  "parent_id": "sp94",
+  "ts": 23849,
+  "headline": "Optimize the migration",
+  "files": [
+   "docs/api.md",
+   "src/server/api/ratelimit.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp96",
+  "prompt_id": "p25",
+  "parent_id": "sp95",
+  "ts": 23934,
+  "headline": "Clean up the render path",
+  "files": [
+   "docs/api.md",
+   "src/server/api/ratelimit.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp97",
+  "prompt_id": "p25",
+  "parent_id": "sp93",
+  "ts": 23978,
+  "headline": "Handle edge cases in the component",
+  "files": [
+   "src/server/api/ratelimit.ts",
+   "src/server/api/v1.ts",
+   "docs/api.md"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp81",
+  "prompt_id": "p22",
+  "parent_id": null,
+  "ts": 23965,
+  "headline": "Optimize the config",
+  "files": [
+   "src/server/thumbnails.ts",
+   "src/components/Dropzone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp84",
+  "prompt_id": "p22",
+  "parent_id": "sp83",
+  "ts": 24053,
+  "headline": "Validate inputs for the config",
+  "files": [
+   "src/server/thumbnails.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p22",
+  "session": "s-gamma",
+  "ts": 23936,
+  "text": "Resume interrupted large uploads (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp82",
+  "prompt_id": "p22",
+  "parent_id": "sp81",
+  "ts": 24001,
+  "headline": "Optimize the client wrapper",
+  "files": [
+   "src/server/upload.ts",
+   "src/server/virus_scan.ts",
+   "src/components/Dropzone.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp83",
+  "prompt_id": "p22",
+  "parent_id": "sp82",
+  "ts": 24029,
+  "headline": "Add tests for the client wrapper",
+  "files": [
+   "src/server/virus_scan.ts",
+   "src/components/Dropzone.tsx",
+   "src/server/upload.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp85",
+  "prompt_id": "p22",
+  "parent_id": "sp84",
+  "ts": 24083,
+  "headline": "Optimize the endpoint",
+  "files": [
+   "src/server/virus_scan.ts",
+   "src/server/thumbnails.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p23",
+  "session": "s-gamma",
+  "ts": 24332,
+  "text": "Show upload progress bars (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp86",
+  "prompt_id": "p23",
+  "parent_id": null,
+  "ts": 24411,
+  "headline": "Validate inputs for the migration",
+  "files": [
+   "src/server/virus_scan.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p26",
+  "session": "s-beta",
+  "ts": 24416,
+  "text": "Publish OpenAPI documentation (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp87",
+  "prompt_id": "p23",
+  "parent_id": "sp86",
+  "ts": 24488,
+  "headline": "Wire up the state machine",
+  "files": [
+   "src/server/virus_scan.ts",
+   "src/server/thumbnails.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp98",
+  "prompt_id": "p26",
+  "parent_id": null,
+  "ts": 24466,
+  "headline": "Clean up the client wrapper",
+  "files": [
+   "docs/api.md",
+   "src/server/api/v1.ts",
+   "src/server/api/keys.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp100",
+  "prompt_id": "p26",
+  "parent_id": "sp99",
+  "ts": 24534,
+  "headline": "Implement error handling",
+  "files": [
+   "src/server/api/v1.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp99",
+  "prompt_id": "p26",
+  "parent_id": "sp98",
+  "ts": 24518,

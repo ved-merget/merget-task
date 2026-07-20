@@ -1815,3 +1815,593 @@
   "prompt_id": "p27",
   "parent_id": "sp106",
   "ts": 36547,
+  "headline": "Clean up the component",
+  "files": [
+   "src/server/invites.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p28",
+  "session": "s-gamma",
+  "ts": 36742,
+  "text": "Add sample data for new workspaces (hardening)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp108",
+  "prompt_id": "p28",
+  "parent_id": null,
+  "ts": 36777,
+  "headline": "Refactor the data model",
+  "files": [
+   "src/components/OnboardingWizard.tsx",
+   "src/server/analytics.ts",
+   "src/components/Tour.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp109",
+  "prompt_id": "p28",
+  "parent_id": "sp108",
+  "ts": 36844,
+  "headline": "Fix regression in the schema",
+  "files": [
+   "src/server/analytics.ts",
+   "src/server/invites.ts",
+   "src/components/OnboardingWizard.tsx"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p35",
+  "session": "s-delta",
+  "ts": 37762,
+  "text": "Email a link when the export is ready (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp136",
+  "prompt_id": "p35",
+  "parent_id": null,
+  "ts": 37817,
+  "headline": "Validate inputs for the schema",
+  "files": [
+   "src/server/export/csv.ts",
+   "src/components/ExportDialog.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp138",
+  "prompt_id": "p35",
+  "parent_id": "sp137",
+  "ts": 37910,
+  "headline": "Validate inputs for the schema",
+  "files": [
+   "src/server/storage.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp137",
+  "prompt_id": "p35",
+  "parent_id": "sp136",
+  "ts": 37840,
+  "headline": "Refactor the retry logic",
+  "files": [
+   "src/components/ExportDialog.tsx",
+   "src/server/export/csv.ts",
+   "src/server/storage.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp139",
+  "prompt_id": "p35",
+  "parent_id": "sp138",
+  "ts": 37946,
+  "headline": "Scaffold the endpoint",
+  "files": [
+   "src/server/export/csv.ts",
+   "src/server/export/queue.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp140",
+  "prompt_id": "p35",
+  "parent_id": "sp139",
+  "ts": 38006,
+  "headline": "Implement the config",
+  "files": [
+   "src/server/storage.ts",
+   "src/components/ExportDialog.tsx",
+   "src/server/export/csv.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp142",
+  "prompt_id": "p36",
+  "parent_id": "sp141",
+  "ts": 38222,
+  "headline": "Fix regression in the retry logic",
+  "files": [
+   "src/server/storage.ts",
+   "src/server/export/queue.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp141",
+  "prompt_id": "p36",
+  "parent_id": null,
+  "ts": 38178,
+  "headline": "Optimize the state machine",
+  "files": [
+   "src/server/export/queue.ts",
+   "src/server/storage.ts",
+   "src/server/export/csv.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp143",
+  "prompt_id": "p36",
+  "parent_id": "sp142",
+  "ts": 38238,
+  "headline": "Fix regression in error handling",
+  "files": [
+   "src/server/export/queue.ts",
+   "src/server/export/csv.ts",
+   "src/server/storage.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p36",
+  "session": "s-delta",
+  "ts": 38153,
+  "text": "Support scheduled recurring exports (cleanup)"
+ },
+ {
+  "type": "prompt",
+  "id": "p49",
+  "session": "s-alpha",
+  "ts": 41297,
+  "text": "Redact secrets from log output (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp192",
+  "prompt_id": "p49",
+  "parent_id": "sp191",
+  "ts": 41380,
+  "headline": "Scaffold the render path",
+  "files": [
+   "src/server/metrics.ts",
+   "src/server/log.ts",
+   "ops/alerts.yml"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp191",
+  "prompt_id": "p49",
+  "parent_id": null,
+  "ts": 41350,
+  "headline": "Refactor the data model",
+  "files": [
+   "ops/alerts.yml",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp193",
+  "prompt_id": "p49",
+  "parent_id": "sp192",
+  "ts": 41443,
+  "headline": "Refactor the background job",
+  "files": [
+   "ops/alerts.yml",
+   "src/server/log.ts",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p50",
+  "session": "s-alpha",
+  "ts": 41882,
+  "text": "Add structured logging to the API (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp194",
+  "prompt_id": "p50",
+  "parent_id": null,
+  "ts": 41952,
+  "headline": "Scaffold the render path",
+  "files": [
+   "ops/alerts.yml"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp195",
+  "prompt_id": "p50",
+  "parent_id": "sp194",
+  "ts": 42040,
+  "headline": "Extract helper for the client wrapper",
+  "files": [
+   "src/server/metrics.ts",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p51",
+  "session": "s-alpha",
+  "ts": 42158,
+  "text": "Ship logs to the aggregator (cleanup)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp197",
+  "prompt_id": "p51",
+  "parent_id": "sp196",
+  "ts": 42201,
+  "headline": "Extract helper for the component",
+  "files": [
+   "src/server/metrics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp196",
+  "prompt_id": "p51",
+  "parent_id": null,
+  "ts": 42175,
+  "headline": "Handle edge cases in the data model",
+  "files": [
+   "src/server/metrics.ts",
+   "ops/alerts.yml",
+   "src/server/middleware/trace.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp198",
+  "prompt_id": "p51",
+  "parent_id": "sp197",
+  "ts": 42291,
+  "headline": "Wire up the state machine",
+  "files": [
+   "ops/alerts.yml",
+   "src/server/log.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp199",
+  "prompt_id": "p51",
+  "parent_id": "sp198",
+  "ts": 42348,
+  "headline": "Wire up the background job",
+  "files": [
+   "src/server/log.ts",
+   "ops/alerts.yml",
+   "src/server/metrics.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp200",
+  "prompt_id": "p51",
+  "parent_id": "sp199",
+  "ts": 42407,
+  "headline": "Validate inputs for the data model",
+  "files": [
+   "src/server/log.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp201",
+  "prompt_id": "p52",
+  "parent_id": null,
+  "ts": 42790,
+  "headline": "Implement the retry logic",
+  "files": [
+   "src/server/admin/flags.ts",
+   "src/admin/AuditLog.tsx"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p52",
+  "session": "s-beta",
+  "ts": 42766,
+  "text": "Add support-mode impersonation (round 2)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp203",
+  "prompt_id": "p52",
+  "parent_id": "sp202",
+  "ts": 42913,
+  "headline": "Fix regression in the render path",
+  "files": [
+   "src/admin/AuditLog.tsx",
+   "src/server/admin/impersonate.ts",
+   "src/admin/UserTable.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp202",
+  "prompt_id": "p52",
+  "parent_id": "sp201",
+  "ts": 42879,
+  "headline": "Fix regression in the retry logic",
+  "files": [
+   "src/admin/AuditLog.tsx",
+   "src/server/admin/flags.ts",
+   "src/server/admin/impersonate.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p53",
+  "session": "s-beta",
+  "ts": 43153,
+  "text": "Add bulk user actions (round 2)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp204",
+  "prompt_id": "p53",
+  "parent_id": null,
+  "ts": 43177,
+  "headline": "Add tests for the render path",
+  "files": [
+   "src/admin/UserTable.tsx",
+   "src/server/admin/flags.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp206",
+  "prompt_id": "p53",
+  "parent_id": "sp205",
+  "ts": 43313,
+  "headline": "Clean up the endpoint",
+  "files": [
+   "src/server/admin/impersonate.ts",
+   "src/server/admin/flags.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp205",
+  "prompt_id": "p53",
+  "parent_id": "sp204",
+  "ts": 43239,
+  "headline": "Add tests for the component",
+  "files": [
+   "src/admin/UserTable.tsx",
+   "src/admin/AuditLog.tsx",
+   "src/server/admin/impersonate.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp207",
+  "prompt_id": "p53",
+  "parent_id": "sp206",
+  "ts": 43388,
+  "headline": "Scaffold the render path",
+  "files": [
+   "src/admin/AuditLog.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp208",
+  "prompt_id": "p53",
+  "parent_id": "sp207",
+  "ts": 43413,
+  "headline": "Implement the endpoint",
+  "files": [
+   "src/server/admin/flags.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp209",
+  "prompt_id": "p53",
+  "parent_id": "sp208",
+  "ts": 43484,
+  "headline": "Optimize the data model",
+  "files": [
+   "src/admin/AuditLog.tsx",
+   "src/server/admin/impersonate.ts"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p62",
+  "session": "s-beta",
+  "ts": 47801,
+  "text": "Fix the flaky integration tests in CI (follow-ups)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp240",
+  "prompt_id": "p62",
+  "parent_id": "sp238",
+  "ts": 47969,
+  "headline": "Extract helper for the state machine",
+  "files": [
+   "tests/conftest.py",
+   ".github/workflows/ci.yml",
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp238",
+  "prompt_id": "p62",
+  "parent_id": null,
+  "ts": 47881,
+  "headline": "Extract helper for the background job",
+  "files": [
+   "tests/helpers/wait.py",
+   "tests/integration/test_checkout_flow.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp239",
+  "prompt_id": "p62",
+  "parent_id": "sp238",
+  "ts": 47920,
+  "headline": "Add tests for the migration",
+  "files": [
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp241",
+  "prompt_id": "p62",
+  "parent_id": "sp240",
+  "ts": 48007,
+  "headline": "Fix regression in the migration",
+  "files": [
+   "tests/helpers/wait.py",
+   "tests/integration/test_checkout_flow.py",
+   ".github/workflows/ci.yml"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p63",
+  "session": "s-beta",
+  "ts": 48107,
+  "text": "Add test result reporting to PRs (follow-ups)"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp242",
+  "prompt_id": "p63",
+  "parent_id": null,
+  "ts": 48145,
+  "headline": "Document error handling",
+  "files": [
+   "tests/integration/test_checkout_flow.py",
+   "tests/conftest.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp243",
+  "prompt_id": "p63",
+  "parent_id": "sp242",
+  "ts": 48201,
+  "headline": "Validate inputs for error handling",
+  "files": [
+   "tests/conftest.py",
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp244",
+  "prompt_id": "p63",
+  "parent_id": "sp243",
+  "ts": 48270,
+  "headline": "Fix regression in the migration",
+  "files": [
+   "tests/integration/test_checkout_flow.py",
+   "tests/helpers/wait.py"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp245",
+  "prompt_id": "p63",
+  "parent_id": "sp244",
+  "ts": 48330,
+  "headline": "Extract helper for error handling",
+  "files": [
+   "tests/integration/test_checkout_flow.py",
+   "tests/conftest.py",
+   ".github/workflows/ci.yml"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp246",
+  "prompt_id": "p63",
+  "parent_id": "sp245",
+  "ts": 48391,
+  "headline": "Clean up the retry logic",
+  "files": [
+   "tests/integration/test_checkout_flow.py"
+  ]
+ },
+ {
+  "type": "prompt",
+  "id": "p54",
+  "session": "s-delta",
+  "ts": 48535,
+  "text": "Support VAT for EU customers"
+ },
+ {
+  "type": "subprompt",
+  "id": "sp210",
+  "prompt_id": "p54",
+  "parent_id": null,
+  "ts": 48558,
+  "headline": "Handle edge cases in the component",
+  "files": [
+   "src/server/email/invoice.ts",
+   "src/server/webhooks.ts",
+   "src/components/CheckoutButton.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp211",
+  "prompt_id": "p54",
+  "parent_id": "sp210",
+  "ts": 48592,
+  "headline": "Handle edge cases in the component",
+  "files": [
+   "src/server/webhooks.ts",
+   "src/server/email/invoice.ts",
+   "src/components/CheckoutButton.tsx"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp212",
+  "prompt_id": "p54",
+  "parent_id": "sp210",
+  "ts": 48657,
+  "headline": "Add tests for the background job",
+  "files": [
+   "src/components/CheckoutButton.tsx",
+   "src/server/billing.ts"
+  ]
+ },
+ {
+  "type": "subprompt",
+  "id": "sp213",
+  "prompt_id": "p54",
+  "parent_id": "sp211",
+  "ts": 48739,

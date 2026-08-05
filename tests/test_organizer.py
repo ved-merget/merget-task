@@ -163,6 +163,16 @@ class IncrementalGraphTests(unittest.TestCase):
 
 
 class GoalInferenceTests(unittest.TestCase):
+    def test_prompts_exactly_at_goal_gap_stay_together(self):
+        organizer = Organizer()
+        organizer.add_event(prompt("late", ts=GOAL_GAP, text="Second"))
+        organizer.add_event(prompt("first", ts=0, text=" First   objective "))
+
+        goals = organizer.snapshot()["goals"]
+        self.assertEqual(len(goals), 1)
+        self.assertEqual(goals[0]["prompt_ids"], ["first", "late"])
+        self.assertEqual(goals[0]["name"], "First objective")
+
     def test_grouping_is_deterministic_across_arrival_orders(self):
         events = [
             prompt("p1", "s1", 0, "First goal"),
@@ -198,6 +208,21 @@ class GoalInferenceTests(unittest.TestCase):
 
 
 class SnapshotAndRenderingTests(unittest.TestCase):
+    def test_late_cycle_is_rendered_once_with_stable_child_order(self):
+        organizer = Organizer()
+        organizer.add_event(prompt())
+        organizer.add_event(subprompt("z", parent_id="y", ts=3))
+        organizer.add_event(subprompt("y", parent_id="x", ts=2))
+        organizer.add_event(subprompt("x", parent_id="z", ts=1))
+        organizer.add_event(subprompt("a", parent_id="x", ts=0))
+
+        state = organizer.snapshot()
+        self.assertEqual(state["children_by_parent"]["x"], ["a", "y"])
+        rendered = organizer.render(full=True)
+        self.assertEqual(rendered.count("a: Work on a"), 1)
+        self.assertIn("[cycle to x]", rendered)
+        self.assertEqual(state["counts"]["events"], 5)
+
     def test_snapshot_is_json_serializable_and_isolated(self):
         organizer = Organizer()
         organizer.add_event(prompt())

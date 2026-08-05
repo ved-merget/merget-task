@@ -104,6 +104,44 @@ class IncrementalGraphTests(unittest.TestCase):
             state["children_by_parent"]["root-1"], ["child-1", "child-2"]
         )
 
+    def test_out_of_order_graph_with_tied_timestamps_is_deterministic(self):
+        events = [
+            prompt("p1", ts=0),
+            subprompt("z-root", ts=10),
+            subprompt("a-child", parent_id="root", ts=5),
+            subprompt("z-child", parent_id="root", ts=5),
+            subprompt("root", ts=2),
+            subprompt("grandchild", parent_id="a-child", ts=5),
+        ]
+        forward = Organizer()
+        reverse = Organizer()
+        for event in events:
+            forward.add_event(event)
+        for event in reversed(events):
+            reverse.add_event(event)
+
+        # Replaying an already-seen event must not disturb ordering or graph
+        # state, even after all of its descendants have been attached.
+        before_replay = forward.snapshot()
+        self.assertFalse(forward.add_event(dict(events[2])))
+        self.assertEqual(forward.snapshot(), before_replay)
+
+        expected = {
+            "roots_by_prompt": {"p1": ["root", "z-root"]},
+            "children_by_parent": {
+                "a-child": ["grandchild"],
+                "root": ["a-child", "z-child"],
+            },
+            "unresolved": [],
+        }
+        for state in (forward.snapshot(), reverse.snapshot()):
+            self.assertEqual(state["roots_by_prompt"], expected["roots_by_prompt"])
+            self.assertEqual(
+                state["children_by_parent"], expected["children_by_parent"]
+            )
+            self.assertEqual(state["unresolved"], expected["unresolved"])
+        self.assertEqual(forward.snapshot(), reverse.snapshot())
+
     def test_subprompt_can_wait_for_prompt_and_parent(self):
         organizer = Organizer()
         organizer.add_event(subprompt("child", parent_id="parent"))

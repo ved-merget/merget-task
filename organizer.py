@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 from dataclasses import asdict, dataclass
+from math import isfinite
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Set, Tuple
 
@@ -28,6 +29,8 @@ def _nonempty_string(value: Any, field: str) -> str:
 def _timestamp(value: Any) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError("ts must be a number")
+    if not isfinite(value):
+        raise ValueError("ts must be finite")
     return value
 
 

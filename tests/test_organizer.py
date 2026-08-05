@@ -1,4 +1,5 @@
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -180,6 +181,13 @@ class IncrementalGraphTests(unittest.TestCase):
         before = organizer.snapshot()
         with self.assertRaisesRegex(ValueError, "missing required field"):
             organizer.add_event({"type": "prompt", "id": "p1"})
+        self.assertEqual(organizer.snapshot(), before)
+
+    def test_non_finite_timestamp_is_rejected_without_mutation(self):
+        organizer = Organizer()
+        before = organizer.snapshot()
+        with self.assertRaisesRegex(ValueError, "ts must be finite"):
+            organizer.add_event(prompt(ts=math.nan))
         self.assertEqual(organizer.snapshot(), before)
 
     def test_cross_prompt_parent_is_invalid_not_attached(self):

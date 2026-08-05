@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from organizer import Organizer
+from organizer import GOAL_GAP, Organizer
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

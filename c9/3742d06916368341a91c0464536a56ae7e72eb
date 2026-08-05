@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "commit": "c93742d06916368341a91c0464536a56ae7e72eb",
+  "goal": "docs-add-dummy-file-via-plain-git-c93742d0",
+  "enriched": true,
+  "origin": "pre-init",
+  "changes": [
+    {
+      "kind": "text",
+      "path": "DUMMY_GIT_TEST.md"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "create-dummy-git-test-file-6e2ece85",
+      "title": "Create dummy git test file",
+      "description": "Creates the file DUMMY_GIT_TEST.md with specific content to test merget's import and enrichment capabilities for foreign commits.",
+      "steps": [
+        {
+          "change_index": 0,
+          "title": "",
+          "description": "Creates the file DUMMY_GIT_TEST.md with the content '# Dummy file\\n\\nAdded by plain git to test whether merget imports and enriches foreign commits.'"
+        }
+      ]
+    }
+  ]
+}

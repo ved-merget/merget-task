@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "commit": "afd423f23a54f650c985c9a75afdb5f4f2d4bf8e",
+  "goal": "feat-build-incremental-event-organizer-afd423f2",
+  "enriched": true,
+  "origin": "pre-init",
+  "changes": [
+    {
+      "kind": "text",
+      "path": "organizer.py"
+    },
+    {
+      "kind": "text",
+      "path": "organizer.py"
+    },
+    {
+      "kind": "text",
+      "path": "organizer.py"
+    },
+    {
+      "kind": "text",
+      "path": ".gitignore"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "update-organizer-py-with-new-dataclasses-and-validation-cb7b9378",
+      "title": "Update organizer.py with new dataclasses and validation",
+      "description": "New dataclasses and validation helpers are added to organizer.py, and the Organizer class is updated to manage event data and its development graph.",
+      "steps": [
+        {
+          "change_index": 0,
+          "title": "",
+          "description": "Adds new dataclasses Prompt, Subprompt, and Goal to organizer.py, defining their structure and validation logic for event data. Introduces helper functions _required, _nonempty_string, and _timestamp for data validation. Updates the Organizer class docstring to reflect its purpose of maintaining a development graph. The original add_event method is removed, indicating a shift in how events are processed or managed within the class."
+        }
+      ]
+    },
+    {
+      "name": "create-organizer-class-for-development-graph-e3f94d76",
+      "title": "Create Organizer class for development graph",
+      "description": "The Organizer class in organizer.py manages a development graph by initializing dictionaries for prompts, subprompts, goals, and relationships, and handles adding events by resolving parent-child connections for subprompts.",
+      "steps": [
+        {
+          "change_index": 1,
+          "title": "",
+          "description": "Adds an Organizer class to organizer.py with methods for managing a development graph. The __init__ method initializes several dictionaries to store prompts, subprompts, goals, and relationships between them. The add_event method handles incoming 'prompt' and 'subprompt' events, calling private methods _add_prompt and _add_subprompt respectively. The _add_subprompt method resolves parent-child relationships and handles subprompts waiting for their parent or prompt to be added."
+        }
+      ]
+    },
+    {
+      "name": "add-rendering-methods-to-organizer-py-ad6cb020",
+      "title": "Add rendering methods to organizer.py",
+      "description": "New methods are added to organizer.py for rendering subprompts and issues, with the main function updated to support a --full flag for rendering.",
+      "steps": [
+        {
+          "change_index": 2,
+          "title": "",
+          "description": "Adds the _render_subprompt, _render_issues, _prompt_sort_key, _subprompt_sort_key, and _sorted_subprompt_ids methods to organizer.py. The _render_subprompt method recursively renders subprompts with indentation and handles cycles and already rendered subprompts. The _render_issues method formats unresolved references and invalid relationships. The main function is updated to accept a --full flag and to print the output of organizer.render(full=args.full)."
+        }
+      ]
+    },
+    {
+      "name": "create-gitignore-with-specified-entries-5008b690",
+      "title": "Create .gitignore with specified entries",
+      "description": "Creates the .gitignore file and adds entries for __pycache__/, *.py[cod], .DS_Store, .coverage, and htmlcov/.",
+      "steps": [
+        {
+          "change_index": 3,
+          "title": "",
+          "description": "Creates the .gitignore file and adds entries for __pycache__/, *.py[cod], .DS_Store, .coverage, and htmlcov/."
+        }
+      ]
+    }
+  ]
+}

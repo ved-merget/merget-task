@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "commit": "4455b6c4db765e1dbf81bd8ff9d3775acca52b08",
+  "goal": "chore-add-provided-take-home-starter-4455b6c4",
+  "enriched": true,
+  "origin": "pre-init",
+  "changes": [
+    {
+      "kind": "text",
+      "path": "README.md"
+    },
+    {
+      "kind": "text",
+      "path": "events.json"
+    },
+    {
+      "kind": "text",
+      "path": "events.json"
+    },
+    {
+      "kind": "text",
+      "path": "events.json"
+    },
+    {
+      "kind": "text",
+      "path": "events.json"
+    },
+    {
+      "kind": "text",
+      "path": "events.json"
+    },
+    {
+      "kind": "text",
+      "path": "organizer.py"
+    },
+    {
+      "kind": "text",
+      "path": "streamer.py"
+    },
+    {
+      "kind": "text",
+      "path": "events.json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "create-readme-for-live-stream-organizer-assignment-90c6ed43",
+      "title": "Create README for live stream organizer assignment",
+      "description": "A README.md file is created to detail a take-home assignment for building an organizer that consumes an event stream, constructs a Directed Acyclic Graph (DAG) incrementally while handling out-of-order events, groups prompts into goals, and reports the DAG state.",
+      "steps": [
+        {
+          "change_index": 0,
+          "title": "",
+          "description": "Creates a new file README.md. This file outlines a take-home assignment for organizing a live stream of development events. It details two event types, `prompt` and `subprompt`, and introduces the concept of `goals` which are not present in the stream data. The task involves writing an `organizer` to consume the event stream, build a Directed Acyclic Graph (DAG) incrementally while handling out-of-order events, group prompts into goals using a chosen heuristic, and report the DAG state at any time."
+        }
+      ]
+    },
+    {
+      "name": "add-development-task-events-to-events-json-40ea43c4",
+      "title": "Add development task events to events.json",
+      "description": "Adds multiple prompt and subprompt entries to the events.json file, detailing various software development tasks and file updates.",
+      "steps": [
+        {
+          "change_index": 1,
+          "title": "",
+          "description": "Creates the events.json file, which contains a list of events. Each event has a type, id, session, and timestamp. Prompt events include a text field, while subprompt events include a headline and a list of files. The subprompt events also have a prompt_id and a parent_id, indicating their relationship to other events."
+        },
+        {
+          "change_index": 2,
+          "title": "",
+          "description": "Adds several new entries to the events.json file, detailing various subprompt and prompt events. These entries include updates to files such as ops/alerts.yml, src/server/metrics.ts, src/server/middleware/trace.ts, src/server/log.ts, src/server/invites.ts, src/components/Tour.tsx, src/components/OnboardingWizard.tsx, src/server/analytics.ts, src/server/upload.ts, src/server/virus_scan.ts, src/components/Dropzone.tsx, src/server/thumbnails.ts, src/server/api/keys.ts, src/server/api/ratelimit.ts, src/server/api/v1.ts, and docs/api.md. The new entries describe actions like fixing regressions, refactoring code, adding tests, optimizing logic, and documenting various parts of the system."
+        },
+        {
+          "change_index": 3,
+          "title": "",
+          "description": "Adds multiple new entries to the events.json file, detailing various prompts and subprompts related to software development tasks. These entries include actions like 'Refactor the migration', 'Implement the retry logic', 'Scan uploads for malware', and 'Add a danger zone section'. Each entry specifies a type, ID, session, timestamp, headline, and a list of associated files, such as 'docs/api.md', 'src/server/api/v1.ts', and 'tests/helpers/wait.py'."
+        },
+        {
+          "change_index": 4,
+          "title": "",
+          "description": "Adds multiple new prompt and subprompt entries to the events.json file. These entries detail various tasks such as cleaning up components, refactoring data models, fixing regressions, implementing configurations, optimizing state machines, and adding tests. The new entries include specific IDs, timestamps, headlines, and lists of affected files, such as src/server/invites.ts, src/components/OnboardingWizard.tsx, and ops/alerts.yml."
+        },
+        {
+          "change_index": 5,
+          "title": "",
+          "description": "Adds multiple new prompt and subprompt entries to the events.json file. These entries detail various development tasks including \"Document the migration\", \"Show billing history page\", \"Integrate Stripe checkout\", \"Translate transactional emails (hardening)\", \"Add a language picker to settings (hardening)\", \"Format dates per user locale (hardening)\", \"Add caching for expensive queries (cleanup)\", \"Add a request timing budget (cleanup)\", \"Fix the slow dashboard load (cleanup)\", \"Queue large exports as background jobs (hardening)\", and \"Add PDF export option (hardening)\". Each subprompt entry specifies a headline and a list of associated files."
+        },
+        {
+          "change_index": 8,
+          "title": "Remaining changes to events.json"
+        }
+      ]
+    },
+    {
+      "name": "create-file-organizer-with-event-processing-88c44be6",
+      "title": "Create file organizer with event processing",
+      "description": "The code defines an Organizer class with abstract methods and a main function to process events from a Streamer, adding them to the organizer and taking a snapshot.",
+      "steps": [
+        {
+          "change_index": 6,
+          "title": "",
+          "description": "Creates a new file organizer.py. This file defines an Organizer class with abstract methods add_event and snapshot. It also includes a main function that parses command-line arguments for a file path and interval, instantiates the Organizer, and iterates through events from a Streamer, calling add_event for each. Finally, it calls snapshot on the organizer after processing all events."
+        }
+      ]
+    },
+    {
+      "name": "create-file-streamer-for-live-development-events-746b84ea",
+      "title": "Create file streamer for live development events",
+      "description": "A Python script, streamer.py, is created to simulate a live feed of development-activity events, yielding event dictionaries with configurable intervals and printing them as JSON.",
+      "steps": [
+        {
+          "change_index": 7,
+          "title": "",
+          "description": "Creates a new file streamer.py that simulates a live feed of development-activity events. The file defines a Streamer class with an events method that yields event dictionaries one at a time with a specified interval between each. The script includes a main block that parses command-line arguments for the event file path and interval, then instantiates the Streamer and prints each event as a JSON string."
+        }
+      ]
+    }
+  ]
+}

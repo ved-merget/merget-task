@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "commit": "ff8912411c941f7112a48fd48a7f4a51868f591f",
+  "goal": "update-goalinferencetests-and-snapshotandrenderingtests-ff891241",
+  "enriched": true,
+  "origin": "pre-init",
+  "changes": [
+    {
+      "kind": "text",
+      "path": "tests/test_organizer.py"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "add-tests-for-goal-gap-and-late-cycle-rendering-6dc8d614",
+      "title": "Add tests for goal gap and late cycle rendering",
+      "description": "Two new tests are added to tests/test_organizer.py to verify prompt grouping at goal gaps and correct rendering of late cycles with stable child order.",
+      "steps": [
+        {
+          "change_index": 0,
+          "title": "",
+          "description": "Adds a test_prompts_exactly_at_goal_gap_stay_together test to GoalInferenceTests in tests/test_organizer.py. This test verifies that prompts occurring exactly at a goal gap are grouped together and that the goal name is correctly inferred. Adds a test_late_cycle_is_rendered_once_with_stable_child_order test to SnapshotAndRenderingTests in tests/test_organizer.py. This test checks that a late cycle is rendered once with a stable child order and that the event counts are accurate."
+        }
+      ]
+    }
+  ]
+}

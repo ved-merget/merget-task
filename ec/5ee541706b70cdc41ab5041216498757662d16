@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "commit": "ec5ee541706b70cdc41ab5041216498757662d16",
+  "goal": "docs-second-dummy-file-via-plain-git-ec5ee541",
+  "enriched": true,
+  "origin": "pre-init",
+  "changes": [
+    {
+      "kind": "text",
+      "path": "DUMMY_PULL_TEST.md"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "create-file-add-text-test-git-pull-529b6d94",
+      "title": "Create file, add text, test git pull",
+      "description": "Creates a new file named DUMMY_PULL_TEST.md and writes specific content into it.",
+      "steps": [
+        {
+          "change_index": 0,
+          "title": "",
+          "description": "Creates a new file named DUMMY_PULL_TEST.md. Adds the text \"second dummy\", a blank line, and \"Another vanilla git commit, to test `merget git pull`.\" to the new file."
+        }
+      ]
+    }
+  ]
+}

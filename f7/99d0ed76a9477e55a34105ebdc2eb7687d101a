@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "commit": "f799d0ed76a9477e55a34105ebdc2eb7687d101a",
+  "goal": "import-goal-gap-from-organizer-in-test-organizer-py-f799d0ed",
+  "enriched": true,
+  "origin": "pre-init",
+  "changes": [
+    {
+      "kind": "text",
+      "path": "tests/test_organizer.py"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "add-goal-gap-import-to-test-file-ae35a88b",
+      "title": "Add GOAL_GAP import to test file",
+      "description": "GOAL_GAP is added to the import statement in tests/test_organizer.py, importing the Organizer class from the organizer module.",
+      "steps": [
+        {
+          "change_index": 0,
+          "title": "",
+          "description": "Adds GOAL_GAP to the import statement in tests/test_organizer.py. The Organizer class is imported from the organizer module."
+        }
+      ]
+    }
+  ]
+}

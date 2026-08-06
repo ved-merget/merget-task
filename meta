@@ -1,6 +1,6 @@
 {
   "name": "syncing-dirty-changes-70f6f08b",
-  "title": "Generate random note with custom header",
+  "title": "Random text file generator with metadata",
   "owners": [
     {
       "id": "dd054f3e-a27e-405e-827a-89d20f452f8c",
@@ -9,11 +9,11 @@
       "email": "ved@merget.ai"
     }
   ],
-  "description": "The system creates a random-note text file initialized with a timestamped header and a collection of random facts to synchronize and persist dirty state changes.",
+  "description": "The system generates a random text file containing a timestamp, a random number, a word of the day, and a fun fact to fulfill the request for a new random file.",
   "bases": [
     "499885b34db1b543158a0c7b88897f026d47a0e2"
   ],
   "predecessors": [
-    "e1dc4bec47797d673a15420efaaa6d872cbd0a4c"
+    "caf63275893bd5e547cc72d825aaaccfa40c33a3"
   ]
 }

@@ -166,12 +166,17 @@ class GoalInferenceTests(unittest.TestCase):
     def test_prompts_exactly_at_goal_gap_stay_together(self):
         organizer = Organizer()
         organizer.add_event(prompt("late", ts=GOAL_GAP, text="Second"))
+        organizer.add_event(
+            prompt("split", ts=2 * GOAL_GAP + 1, text="New objective")
+        )
         organizer.add_event(prompt("first", ts=0, text=" First   objective "))
 
         goals = organizer.snapshot()["goals"]
-        self.assertEqual(len(goals), 1)
+        self.assertEqual(len(goals), 2)
         self.assertEqual(goals[0]["prompt_ids"], ["first", "late"])
         self.assertEqual(goals[0]["name"], "First objective")
+        self.assertEqual(goals[1]["prompt_ids"], ["split"])
+        self.assertEqual(goals[1]["name"], "New objective")
 
     def test_grouping_is_deterministic_across_arrival_orders(self):
         events = [

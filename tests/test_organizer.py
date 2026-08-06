@@ -162,6 +162,32 @@ class IncrementalGraphTests(unittest.TestCase):
         )
 
 
+    def test_scrambled_arrival_mixes_cycle_and_cross_prompt_invalidity(self):
+        organizer = Organizer()
+        for event in (
+            subprompt("c", parent_id="b", ts=3),
+            prompt("p2", ts=1, text="Second"),
+            subprompt("outsider", prompt_id="p2", parent_id="a", ts=4),
+            subprompt("b", parent_id="a", ts=2),
+            subprompt("a", parent_id="c", ts=1),
+            prompt("p1", ts=0, text="First"),
+        ):
+            organizer.add_event(event)
+
+        state = organizer.snapshot()
+        self.assertEqual(state["unresolved"], [])
+        self.assertEqual(state["children_by_parent"]["a"], ["b"])
+        self.assertEqual(state["children_by_parent"]["b"], ["c"])
+        self.assertEqual(state["children_by_parent"]["c"], ["a"])
+        self.assertNotIn("outsider", state["children_by_parent"].get("a", []))
+        self.assertEqual(
+            state["invalid_relationships"][0]["reason"],
+            "parent belongs to a different prompt",
+        )
+        rendered = organizer.render(full=True)
+        self.assertIn("[cycle to", rendered)
+
+
 class GoalInferenceTests(unittest.TestCase):
     def test_prompts_exactly_at_goal_gap_stay_together(self):
         organizer = Organizer()
